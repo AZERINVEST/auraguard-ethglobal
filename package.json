@@ -1,0 +1,20 @@
+{
+  "name": "auraguard-ethglobal",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@bloxchain/contracts": "^2.0.0",
+    "@bloxchain/sdk": "^2.0.2",
+    "@hashgraph/sdk": "^2.81.0",
+    "dotenv": "^18.0.10",
+    "viem": "^2.58.8"
+  }
+}

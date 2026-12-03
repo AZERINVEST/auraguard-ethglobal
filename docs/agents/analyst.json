@@ -1,0 +1,15 @@
+{
+  "name": "analyst.auraguard-ai.eth",
+  "role": "MarketAnalystAgent",
+  "protocol": "A2A",
+  "oracle": "https://api.coingecko.com/api/v3/simple/price",
+  "strategy": "volatility-adjusted-smart-dca",
+  "rules": {
+    "dipAccumulationThresholdPct": -3.0,
+    "dipMultiplier": 1.4,
+    "rallyThrottleThresholdPct": 4.0,
+    "rallyMultiplier": 0.6,
+    "volatilityHaltPct": 15.0
+  },
+  "reportsTo": "executor.auraguard-ai.eth"
+}

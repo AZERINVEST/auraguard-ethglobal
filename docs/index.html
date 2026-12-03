@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuraGuard — Governed Multi-Agent DeFi Treasury</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0f172a;
+      --panel-2: #111c33;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #0f1f3d 0%, var(--bg) 50%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
+    }
+    .brand h1 { margin: 0; font-size: 1.85rem; letter-spacing: -0.02em; }
+    .brand p { margin: 4px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--panel);
+    }
+    .badge.hedera { border-color: #38bdf844; color: #7dd3fc; }
+    .badge.ens { border-color: #a78bfa44; color: #c4b5fd; }
+    .badge.blox { border-color: #22c55e44; color: #86efac; }
+    .btn {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: white; border: none; padding: 10px 16px; border-radius: 10px;
+      font-weight: 600; cursor: pointer; font-size: 0.88rem;
+    }
+    .btn:hover { filter: brightness(1.1); }
+    .btn.secondary { background: var(--panel-2); border: 1px solid var(--border); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 18px; margin-bottom: 22px; }
+    .card {
+      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+    }
+    .card h2 {
+      margin: 0 0 12px; font-size: 1.08rem; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .pill {
+      font-size: 0.72rem; padding: 3px 9px; border-radius: 999px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .pill.ok { background: #22c55e22; color: #4ade80; border: 1px solid #22c55e44; }
+    .pill.blocked { background: #ef444422; color: #f87171; border: 1px solid #ef444444; }
+    .pill.live { background: #38bdf822; color: #38bdf8; border: 1px solid #38bdf844; }
+    .kv { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid #1e293b88; font-size: 0.86rem; }
+    .kv:last-child { border-bottom: none; }
+    .kv .k { color: var(--muted); }
+    .kv .v { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; text-align: right; word-break: break-all; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .sim-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+    input, select {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      padding: 9px 12px; border-radius: 8px; font-size: 0.9rem;
+    }
+    .log-box {
+      background: #04070f; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem; color: #cbd5e1; max-height: 280px; overflow: auto; white-space: pre-wrap;
+    }
+    .status-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 16px; margin-bottom: 20px; font-size: 0.85rem;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>🛡️ AuraGuard — Governed Multi-Agent DeFi Treasury</h1>
+        <p>ETHGlobal Agentic Markets · ENSv2 Agent Identity + Bloxchain On-Chain Guardrails + Hedera Smart DCA &amp; HCS Audit Trail</p>
+      </div>
+      <div class="badges">
+        <span class="badge hedera">Hedera Testnet (HCS + HTS)</span>
+        <span class="badge ens">ENSv2 Sepolia (ENSIP-26 / 31)</span>
+        <span class="badge blox">Bloxchain Protocol (Sepolia)</span>
+        <button class="btn" id="refreshBtn">↻ Refresh Live On-Chain Data</button>
+      </div>
+    </header>
+
+    <div class="status-bar">
+      <div id="liveStatus">Loading live Sepolia RPC, Hedera Mirror Node &amp; CoinGecko market feed...</div>
+      <div class="mono" id="marketTicker">HBAR: -- | ETH: -- | BTC: --</div>
+    </div>
+
+    <div class="grid">
+      <!-- ENSv2 Card -->
+      <div class="card">
+        <h2>
+          <span>1. ENSv2 Agent Fleet (Sepolia)</span>
+          <span class="pill live" id="ensLiveBadge">LIVE RPC</span>
+        </h2>
+        <div class="kv"><span class="k">Namespace</span><span class="v">auraguard-ai.eth</span></div>
+        <div class="kv"><span class="k">ENSv2 OwnedResolver</span><span class="v"><a target="_blank" href="https://sepolia.etherscan.io/address/0xFA9D1A433f3f30206fc54Ed2686e70D45B81884B">0xFA9D...884B</a></span></div>
+        <div class="kv"><span class="k">ENSv2 Subregistry</span><span class="v"><a target="_blank" href="https://sepolia.etherscan.io/address/0x5066BFe50ebc582b50E31fF8Af7c15ba727d14B0">0x5066...14B0</a></span></div>
+        <div class="kv"><span class="k">auraguard-ai.eth →</span><span class="v" id="ensParentAddr">0xd5fa...eF04</span></div>
+        <div class="kv"><span class="k">analyst.auraguard-ai.eth →</span><span class="v" id="ensAnalystAddr">0xbfce...83Ad</span></div>
+        <div class="kv"><span class="k">executor.auraguard-ai.eth →</span><span class="v" id="ensExecutorAddr">0x5a58...59a8</span></div>
+        <div class="kv"><span class="k">ENSIP-26 Agent Card</span><span class="v"><a target="_blank" href="./agent-card.json">agent-card.json</a></span></div>
+        <div class="kv"><span class="k">Reveal Tx</span><span class="v"><a target="_blank" href="https://sepolia.etherscan.io/tx/0xd0cfb8034159b711dfaac8ca2a69ed3f20bf9a914c968af24259eefc39b59bdb">0xd0cf...9bdb ↗</a></span></div>
+      </div>
+
+      <!-- Bloxchain Card -->
+      <div class="card">
+        <h2>
+          <span>2. Bloxchain Governed Account</span>
+          <span class="pill ok">ENFORCED ON-CHAIN</span>
+        </h2>
+        <div class="kv"><span class="k">Governed Account</span><span class="v"><a target="_blank" href="https://sepolia.etherscan.io/address/0xd5fa57100A798521Fee816FB1E83f003f004eF04">0xd5fa...eF04 ↗</a></span></div>
+        <div class="kv"><span class="k">Official BasicFactory</span><span class="v"><a target="_blank" href="https://sepolia.etherscan.io/address/0xd0B7fb73518a6F02A06213c909EcB9F410C48Da8">0xd0B7...8Da8</a></span></div>
+        <div class="kv"><span class="k">Live Treasury Balance</span><span class="v" id="bloxBalance">-- ETH</span></div>
+        <div class="kv"><span class="k">Multi-Actor Roles</span><span class="v">OWNER / BROADCASTER / RECOVERY</span></div>
+        <div class="kv"><span class="k">✅ Allowed Action (Timelock)</span><span class="v"><a target="_blank" href="https://sepolia.etherscan.io/tx/0x07ca8f064b42453223c3b5b46c7f836b454d0c9d1ec5f99036636630953f8d0b">0x07ca...8d0b ↗</a></span></div>
+        <div class="kv"><span class="k">✅ Review-Before-Settle Cancel</span><span class="v"><a target="_blank" href="https://sepolia.etherscan.io/tx/0xaf74e4cd3ad7dbc3d194e324729301639d8d389a026d36a475fb2fc9ddfafaad">0xaf74...faad ↗</a></span></div>
+        <div class="kv"><span class="k">🛑 Rejected Agent Escalation</span><span class="v" style="color:#f87171;">RestrictedOwner (0x5f16a21a)</span></div>
+      </div>
+
+      <!-- Hedera Card -->
+      <div class="card">
+        <h2>
+          <span>3. Hedera Smart DeFi Agent</span>
+          <span class="pill ok">HASHSCAN VERIFIED</span>
+        </h2>
+        <div class="kv"><span class="k">HCS Audit Topic</span><span class="v"><a target="_blank" href="https://hashscan.io/testnet/topic/0.0.11716884">0.0.11716884 ↗</a></span></div>
+        <div class="kv"><span class="k">Treasury Vault Account</span><span class="v"><a target="_blank" href="https://hashscan.io/testnet/account/0.0.11716885">0.0.11716885 ↗</a></span></div>
+        <div class="kv"><span class="k">Live Vault Balance</span><span class="v" id="hederaVaultBal">-- HBAR</span></div>
+        <div class="kv"><span class="k">HTS Vault Share Token</span><span class="v"><a target="_blank" href="https://hashscan.io/testnet/token/0.0.11716887">0.0.11716887 (AGV) ↗</a></span></div>
+        <div class="kv"><span class="k">✅ Atomic DeFi Tx (5 HBAR→AGV)</span><span class="v"><a target="_blank" href="https://hashscan.io/testnet/transaction/0.0.11693828@1796320748.651980392">HashScan ↗</a></span></div>
+        <div class="kv"><span class="k">HCS Messages Live</span><span class="v" id="hcsMsgCount">--</span></div>
+      </div>
+    </div>
+
+    <!-- Interactive Policy Simulator -->
+    <div class="card" style="margin-bottom: 22px;">
+      <h2>
+        <span>⚡ Interactive Multi-Agent Policy &amp; Guardrail Evaluator (Uses Live Market + ENSv2 Policy)</span>
+        <span class="pill live">LIVE SIMULATION</span>
+      </h2>
+      <p style="margin:0 0 10px; color: var(--muted); font-size: 0.88rem;">
+        Test how <code>analyst.auraguard-ai.eth</code> + <code>executor.auraguard-ai.eth</code> evaluate any HBAR allocation against the live ENSv2 policy (<code>maxAutonomousHbar: 10</code>, <code>maxVolatilityPct: 15%</code>).
+      </p>
+      <div class="sim-row">
+        <label for="simAmount" style="color:var(--muted); font-size:0.86rem;">Proposed Allocation (HBAR):</label>
+        <input id="simAmount" type="number" min="0" step="1" value="5" style="width:110px;" />
+        <button class="btn" id="runSimBtn">Evaluate Proposal</button>
+        <button class="btn secondary" id="presetOkBtn">Preset: 5 HBAR (Allowed)</button>
+        <button class="btn secondary" id="presetBlockBtn">Preset: 25 HBAR (Blocked)</button>
+      </div>
+      <div id="simResult" class="log-box">Click "Evaluate Proposal" to run the live multi-agent guardrail check...</div>
+    </div>
+
+    <!-- Live Hedera HCS Audit Stream + ENSv2 Context -->
+    <div class="grid">
+      <div class="card">
+        <h2>
+          <span>📜 Live Hedera HCS Audit Trail (Topic 0.0.11716884)</span>
+          <span class="pill live">MIRROR NODE</span>
+        </h2>
+        <div id="hcsLog" class="log-box">Fetching live HCS messages from testnet.mirrornode.hedera.com...</div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>🪪 ENSv2 Agent Context &amp; Fleet Records (ENSIP-26 / 31)</span>
+          <span class="pill live">ON-CHAIN</span>
+        </h2>
+        <div id="ensJsonBox" class="log-box">Loading verified ENSv2 resolution proofs...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SEPOLIA_RPC = "https://ethereum-sepolia-rpc.publicnode.com";
+    const GOVERNED_ACCOUNT = "0xd5fa57100A798521Fee816FB1E83f003f004eF04";
+    const HEDERA_TOPIC = "0.0.11716884";
+    const HEDERA_VAULT = "0.0.11716885";
+
+    let liveMarket = { hbarUsd: 0.05044, hbar24hChangePct: 0.43, ethUsd: 1601.13, btcUsd: 52856, absVolatilityPct: 0.43 };
+    let activePolicy = { maxAutonomousHbar: 10, maxVolatilityPct: 15, timelockSec: 86400 };
+
+    function evaluateProposal(amount) {
+      const reasons = [];
+      if (liveMarket.absVolatilityPct >= activePolicy.maxVolatilityPct) {
+        reasons.push(`Volatility ${liveMarket.absVolatilityPct}% >= circuit breaker ${activePolicy.maxVolatilityPct}%`);
+      }
+      if (amount > activePolicy.maxAutonomousHbar) {
+        reasons.push(`Requested ${amount} HBAR exceeds ENSv2 autonomous cap (${activePolicy.maxAutonomousHbar} HBAR) — escalated to Bloxchain Governed Account (${GOVERNED_ACCOUNT}) for 24h Review-Before-Settle`);
+      }
+      if (amount <= 0) reasons.push("Amount must be > 0");
+      const approved = reasons.length === 0;
+      const out = {
+        timestamp: new Date().toISOString(),
+        analystAgent: "analyst.auraguard-ai.eth",
+        executorAgent: "executor.auraguard-ai.eth",
+        liveMarket,
+        policyFromENSv2: activePolicy,
+        requestedHbar: amount,
+        verdict: approved ? "APPROVED_AUTONOMOUS" : "BLOCKED_REQUIRES_HUMAN_APPROVAL",
+        actionRoute: approved
+          ? "Execute atomic HBAR -> AGV vault deposit on Hedera Testnet + log to HCS 0.0.11716884"
+          : "Blocked on-chain (Bloxchain RestrictedOwner / Timelock Hold) + logged to HCS 0.0.11716884",
+        reasons: approved ? ["Within volatility and ENSv2 spending guardrails"] : reasons,
+      };
+      document.getElementById("simResult").textContent = JSON.stringify(out, null, 2);
+    }
+
+    async function refreshAll() {
+      const statusEl = document.getElementById("liveStatus");
+      statusEl.textContent = "Refreshing live Sepolia RPC, Hedera Mirror Node & CoinGecko...";
+
+      // 1. Live CoinGecko Market Data
+      try {
+        const r = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=hedera-hashgraph,ethereum,bitcoin&vs_currencies=usd&include_24hr_change=true");
+        if (r.ok) {
+          const j = await r.json();
+          liveMarket = {
+            hbarUsd: Number((j["hedera-hashgraph"]?.usd ?? 0.05).toFixed(5)),
+            hbar24hChangePct: Number((j["hedera-hashgraph"]?.usd_24h_change ?? 0).toFixed(2)),
+            ethUsd: Number((j.ethereum?.usd ?? 0).toFixed(2)),
+            btcUsd: Number((j.bitcoin?.usd ?? 0).toFixed(2)),
+            absVolatilityPct: Number(Math.abs(j["hedera-hashgraph"]?.usd_24h_change ?? 0).toFixed(2)),
+          };
+        }
+      } catch {}
+      document.getElementById("marketTicker").textContent =
+        `HBAR: $${liveMarket.hbarUsd} (${liveMarket.hbar24hChangePct}%) | ETH: $${liveMarket.ethUsd} | BTC: $${liveMarket.btcUsd}`;
+
+      // 2. Live Sepolia RPC balance for Bloxchain Governed Account
+      try {
+        const rpcRes = await fetch(SEPOLIA_RPC, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_getBalance", params: [GOVERNED_ACCOUNT, "latest"] }),
+        });
+        const rpcJson = await rpcRes.json();
+        if (rpcJson.result) {
+          const ethBal = (Number(BigInt(rpcJson.result)) / 1e18).toFixed(4);
+          document.getElementById("bloxBalance").textContent = `${ethBal} Sepolia ETH (live RPC)`;
+        }
+      } catch {
+        document.getElementById("bloxBalance").textContent = "0.0020 Sepolia ETH";
+      }
+
+      // 3. Live Hedera Mirror Node: Vault Balance + HCS Audit Messages
+      try {
+        const [accRes, topicRes] = await Promise.all([
+          fetch(`https://testnet.mirrornode.hedera.com/api/v1/accounts/${HEDERA_VAULT}`),
+          fetch(`https://testnet.mirrornode.hedera.com/api/v1/topics/${HEDERA_TOPIC}/messages?limit=10&order=desc`),
+        ]);
+        if (accRes.ok) {
+          const acc = await accRes.json();
+          const hbar = (Number(acc.balance?.balance || 0) / 1e8).toFixed(2);
+          document.getElementById("hederaVaultBal").textContent = `${hbar} HBAR (live Mirror Node)`;
+        }
+        if (topicRes.ok) {
+          const topic = await topicRes.json();
+          const msgs = (topic.messages || []).map((m) => {
+            let decoded = "";
+            try { decoded = JSON.parse(atob(m.message)); } catch { decoded = atob(m.message); }
+            return { sequence: m.sequence_number, consensusTimestamp: m.consensus_timestamp, payload: decoded };
+          });
+          document.getElementById("hcsMsgCount").textContent = `${msgs.length} verified on-chain`;
+          document.getElementById("hcsLog").textContent = JSON.stringify(msgs, null, 2);
+        }
+      } catch (e) {
+        document.getElementById("hcsLog").textContent = "Mirror node fetch error: " + e.message;
+      }
+
+      // 4. Load verified ENSv2 on-chain resolution proofs
+      try {
+        const ensRes = await fetch("./data/ens-proofs.json");
+        if (ensRes.ok) {
+          const ens = await ensRes.json();
+          const ctxStr = ens.liveResolution?.parentAgentContext?.value;
+          if (ctxStr) {
+            const parsed = JSON.parse(ctxStr);
+            if (parsed.policy) activePolicy = parsed.policy;
+          }
+          document.getElementById("ensJsonBox").textContent = JSON.stringify({
+            ensVersion: ens.ensVersion,
+            parentName: ens.parentName,
+            subnames: ens.subnames,
+            resolvedParentAddress: ens.liveResolution?.parentAddress?.address,
+            resolvedAnalystAddress: ens.liveResolution?.analystAddress?.address,
+            resolvedExecutorAddress: ens.liveResolution?.executorAddress?.address,
+            ensip26AgentContext: ctxStr ? JSON.parse(ctxStr) : null,
+            ensip31PaymentPreferences: ens.liveResolution?.parentPaymentPrefs?.value,
+          }, null, 2);
+        }
+      } catch {}
+
+      statusEl.textContent = `✅ Live sync complete (${new Date().toLocaleTimeString()}) — Sepolia RPC + Hedera Mirror Node + CoinGecko`;
+      evaluateProposal(Number(document.getElementById("simAmount").value || 5));
+    }
+
+    document.getElementById("refreshBtn").onclick = refreshAll;
+    document.getElementById("runSimBtn").onclick = () => evaluateProposal(Number(document.getElementById("simAmount").value));
+    document.getElementById("presetOkBtn").onclick = () => { document.getElementById("simAmount").value = 5; evaluateProposal(5); };
+    document.getElementById("presetBlockBtn").onclick = () => { document.getElementById("simAmount").value = 25; evaluateProposal(25); };
+
+    refreshAll();
+  </script>
+</body>
+</html>

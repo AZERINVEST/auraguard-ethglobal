@@ -1,0 +1,27 @@
+{
+  "schema": "ensip-26-agent-card/v1",
+  "name": "auraguard-ai.eth",
+  "title": "AuraGuard — Governed Multi-Agent DeFi Treasury",
+  "description": "Autonomous multi-agent DeFi treasury uniting ENSv2 identity (Sepolia), Bloxchain Protocol on-chain guardrails (Sepolia), and Hedera Testnet Smart DCA execution with immutable HCS decision audit logs.",
+  "network": {
+    "ens": "sepolia",
+    "bloxchain": "sepolia",
+    "defiExecution": "hedera-testnet"
+  },
+  "contracts": {
+    "bloxchainGovernedAccount": "0xd5fa57100A798521Fee816FB1E83f003f004eF04",
+    "bloxchainOfficialFactory": "0xd0B7fb73518a6F02A06213c909EcB9F410C48Da8",
+    "hederaHcsAuditTopic": "0.0.11716884",
+    "hederaTreasuryVault": "0.0.11716885",
+    "hederaHtsVaultToken": "0.0.11716887"
+  },
+  "fleet": [
+    "analyst.auraguard-ai.eth",
+    "executor.auraguard-ai.eth"
+  ],
+  "policy": {
+    "maxAutonomousHbar": 10,
+    "maxVolatilityPct": 15,
+    "timelockPeriodSec": 86400
+  }
+}

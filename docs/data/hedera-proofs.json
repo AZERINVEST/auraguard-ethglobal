@@ -1,0 +1,76 @@
+{
+  "generatedAt": "2026-12-03T17:59:15.992Z",
+  "network": "hedera-testnet",
+  "operatorAccountId": "0.0.11693828",
+  "policy": {
+    "maxAutonomousHbar": 10,
+    "maxVolatilityPct": 15,
+    "baseDcaHbar": 5,
+    "strategyName": "AuraGuard Volatility-Adjusted Smart DCA"
+  },
+  "market": {
+    "source": "coingecko-live-api",
+    "timestamp": "2026-12-03T17:59:05.673Z",
+    "hbarUsd": 0.05044,
+    "hbar24hChangePct": 0.43,
+    "ethUsd": 1601.13,
+    "btcUsd": 52856,
+    "absVolatilityPct": 0.43
+  },
+  "hcsAuditTopic": {
+    "topicId": "0.0.11716884",
+    "hashscanUrl": "https://hashscan.io/testnet/topic/0.0.11716884"
+  },
+  "treasuryVault": {
+    "vaultAccountId": "0.0.11716885",
+    "hashscanUrl": "https://hashscan.io/testnet/account/0.0.11716885"
+  },
+  "htsVaultToken": {
+    "tokenId": "0.0.11716887",
+    "symbol": "AGV",
+    "hashscanUrl": "https://hashscan.io/testnet/token/0.0.11716887"
+  },
+  "scenarioAllowed": {
+    "analysis": {
+      "agent": "analyst.auraguard.eth",
+      "regime": "NORMAL",
+      "multiplier": 1,
+      "recommendedHbar": 5,
+      "rationale": "HBAR=0.05044 USD (0.43% 24h). Regime=NORMAL => Smart DCA 5 HBAR."
+    },
+    "guardrail": {
+      "guardian": "executor.auraguard.eth",
+      "approved": true,
+      "requestedHbar": 5,
+      "policyLimitHbar": 10,
+      "verdict": "APPROVED_AUTONOMOUS",
+      "reasons": [
+        "Within volatility and autonomous HBAR spending guardrails"
+      ]
+    },
+    "defiExecutionTxId": "0.0.11693828@1796320748.651980392",
+    "defiExecutionUrl": "https://hashscan.io/testnet/transaction/0.0.11693828@1796320748.651980392",
+    "hcsAudit": {
+      "txId": "0.0.11693828@1796320745.635634483",
+      "sequenceNumber": "1",
+      "hashscanUrl": "https://hashscan.io/testnet/transaction/0.0.11693828@1796320745.635634483"
+    }
+  },
+  "scenarioBlocked": {
+    "guardrail": {
+      "guardian": "executor.auraguard.eth",
+      "approved": false,
+      "requestedHbar": 25,
+      "policyLimitHbar": 10,
+      "verdict": "BLOCKED_REQUIRES_HUMAN_APPROVAL",
+      "reasons": [
+        "Requested 25 HBAR exceeds autonomous limit (10 HBAR) — requires human approval"
+      ]
+    },
+    "hcsAudit": {
+      "txId": "0.0.11693828@1796320747.659723289",
+      "sequenceNumber": "2",
+      "hashscanUrl": "https://hashscan.io/testnet/transaction/0.0.11693828@1796320747.659723289"
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "generatedAt": "2026-12-03T18:22:30.719Z",
+  "network": "sepolia",
+  "ensVersion": "v2",
+  "parentName": "auraguard-ai.eth",
+  "subnames": [
+    "analyst.auraguard-ai.eth",
+    "executor.auraguard-ai.eth"
+  ],
+  "resolverAddress": "0xFA9D1A433f3f30206fc54Ed2686e70D45B81884B",
+  "subregistryAddress": "0x5066BFe50ebc582b50E31fF8Af7c15ba727d14B0",
+  "transactions": {
+    "deployResolver": {
+      "hash": "0x0d508285552684064ba9f3f36363f2f3af3446bcd07feacd11d12db896df632b",
+      "url": "https://sepolia.etherscan.io/tx/0x0d508285552684064ba9f3f36363f2f3af3446bcd07feacd11d12db896df632b"
+    },
+    "deploySubregistry": {
+      "hash": "0x121363bfa1250885a9b1a2d8c6dd22b3539d7f76c8dab4af7277d3a6a07458f8",
+      "url": "https://sepolia.etherscan.io/tx/0x121363bfa1250885a9b1a2d8c6dd22b3539d7f76c8dab4af7277d3a6a07458f8"
+    },
+    "registerCommit": {
+      "hash": "0xf33fe1cee8a3b8e0b56a5c599a0715c98085e272b457e388c60a16513ba1da05",
+      "url": "https://sepolia.etherscan.io/tx/0xf33fe1cee8a3b8e0b56a5c599a0715c98085e272b457e388c60a16513ba1da05"
+    },
+    "registerReveal": {
+      "hash": "0xd0cfb8034159b711dfaac8ca2a69ed3f20bf9a914c968af24259eefc39b59bdb",
+      "url": "https://sepolia.etherscan.io/tx/0xd0cfb8034159b711dfaac8ca2a69ed3f20bf9a914c968af24259eefc39b59bdb"
+    },
+    "setParentRecords": {
+      "hash": "0x2c4640f8e221292c55e15770cd04bd43d3ffaa70c0ecafa498c7bf675e037aeb",
+      "url": "https://sepolia.etherscan.io/tx/0x2c4640f8e221292c55e15770cd04bd43d3ffaa70c0ecafa498c7bf675e037aeb"
+    },
+    "createAnalystSubname": {
+      "hash": "0x71e2282ca189b0d0bf8638f590b1ad59b485235c400837d932c1b36e250402e5",
+      "url": "https://sepolia.etherscan.io/tx/0x71e2282ca189b0d0bf8638f590b1ad59b485235c400837d932c1b36e250402e5"
+    },
+    "setAnalystRecords": {
+      "hash": "0x5a2c8e3304ec4a4e9f191c37f9538eeeec0f94e2281c9c36a82af9b5b5e2986a",
+      "url": "https://sepolia.etherscan.io/tx/0x5a2c8e3304ec4a4e9f191c37f9538eeeec0f94e2281c9c36a82af9b5b5e2986a"
+    },
+    "createExecutorSubname": {
+      "hash": "0x5f4f839d380f21116b55a9d564c855e019951112962afcebc575c0368265501b",
+      "url": "https://sepolia.etherscan.io/tx/0x5f4f839d380f21116b55a9d564c855e019951112962afcebc575c0368265501b"
+    },
+    "setExecutorRecords": {
+      "hash": "0x325e176872616e57cfc192c0b0b965a09f7d79084b7f6ca0571677e092766cda",
+      "url": "https://sepolia.etherscan.io/tx/0x325e176872616e57cfc192c0b0b965a09f7d79084b7f6ca0571677e092766cda"
+    }
+  },
+  "liveResolution": {
+    "parentWhois": {
+      "name": "auraguard-ai.eth",
+      "kind": "v2",
+      "owner": "0xbfce878829F727702C6a50e29502Ed2f642983Ad",
+      "resolver": "0xFA9D1A433f3f30206fc54Ed2686e70D45B81884B",
+      "registry": "0xD4eBcbBdF463C9c45784603Db0dDD499BC44A8B4",
+      "status": "REGISTERED",
+      "expiry": "1827858012",
+      "expiryDate": "2027-12-03T18:20:12.000Z",
+      "latestOwner": "0xbfce878829F727702C6a50e29502Ed2f642983Ad",
+      "tokenId": "87787851315096168415357418123796732710974904411406575376540319161865702735872",
+      "resource": "87787851315096168415357418123796732710974904411406575376540319161865702735872"
+    },
+    "parentAddress": {
+      "name": "auraguard-ai.eth",
+      "address": "0xd5fa57100A798521Fee816FB1E83f003f004eF04"
+    },
+    "parentAgentContext": {
+      "name": "auraguard-ai.eth",
+      "key": "agent-context",
+      "value": "{\"role\":\"treasury-root\",\"governedAccount\":\"0xd5fa57100A798521Fee816FB1E83f003f004eF04\",\"hederaHcsAuditTopic\":\"0.0.11716884\",\"hederaVault\":\"0.0.11716885\",\"hederaToken\":\"0.0.11716887\",\"policy\":{\"maxAutonomousHbar\":10,\"maxVolatilityPct\":15,\"timelockSec\":86400}}"
+    },
+    "parentPaymentPrefs": {
+      "name": "auraguard-ai.eth",
+      "key": "payment-preferences",
+      "value": "eip155:11155111/erc20:0x240b0316Df57887DBBE58b586508b19e633a14aa,hedera:testnet/native:hbar"
+    },
+    "analystAddress": {
+      "name": "analyst.auraguard-ai.eth",
+      "address": "0xbfce878829F727702C6a50e29502Ed2f642983Ad"
+    },
+    "analystAgentContext": {
+      "name": "analyst.auraguard-ai.eth",
+      "key": "agent-context",
+      "value": "{\"role\":\"market-analyst\",\"strategy\":\"volatility-adjusted-smart-dca\",\"oracle\":\"coingecko-live-api\",\"reportsTo\":\"executor.auraguard-ai.eth\"}"
+    },
+    "executorAddress": {
+      "name": "executor.auraguard-ai.eth",
+      "address": "0x5a585871e5e374A8714CFAE7e2A5681B8fA459a8"
+    },
+    "executorAgentContext": {
+      "name": "executor.auraguard-ai.eth",
+      "key": "agent-context",
+      "value": "{\"role\":\"risk-guardian-executor\",\"bloxchainRole\":\"BROADCASTER_ROLE\",\"governedAccount\":\"0xd5fa57100A798521Fee816FB1E83f003f004eF04\",\"hederaHcsAuditTopic\":\"0.0.11716884\"}"
+    }
+  }
+}

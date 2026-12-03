@@ -1,0 +1,17 @@
+{
+  "name": "executor.auraguard-ai.eth",
+  "role": "RiskGuardianExecutorAgent",
+  "protocol": "MCP",
+  "bloxchain": {
+    "role": "BROADCASTER_ROLE",
+    "governedAccount": "0xd5fa57100A798521Fee816FB1E83f003f004eF04",
+    "enforcedOnChain": true
+  },
+  "hedera": {
+    "network": "testnet",
+    "hcsAuditTopic": "0.0.11716884",
+    "vaultAccount": "0.0.11716885",
+    "htsShareToken": "0.0.11716887"
+  },
+  "paymentPreferences": "hedera:testnet/hts:0.0.11716887"
+}
