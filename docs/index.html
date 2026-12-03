@@ -76,8 +76,24 @@
     }
     .log-box {
       background: #04070f; border: 1px solid var(--border); border-radius: 10px;
-      padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.78rem; color: #cbd5e1; max-height: 280px; overflow: auto; white-space: pre-wrap;
+      padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem; color: #cbd5e1; max-height: 300px; overflow: auto; white-space: pre-wrap;
+    }
+    .jk { color: #7dd3fc; }
+    .js { color: #e2e8f0; }
+    .jn { color: #fbbf24; }
+    .jb { color: #c084fc; }
+    .jok { color: #4ade80; font-weight: 700; }
+    .jerr { color: #f87171; font-weight: 700; }
+    .verdict-banner {
+      padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
+      margin-bottom: 10px; display: none;
+    }
+    .verdict-banner.ok {
+      display: block; background: #22c55e18; border: 1px solid #22c55e66; color: #4ade80;
+    }
+    .verdict-banner.blocked {
+      display: block; background: #ef444418; border: 1px solid #ef444466; color: #f87171;
     }
     .status-bar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
@@ -170,6 +186,7 @@
         <button class="btn secondary" id="presetOkBtn">Preset: 5 HBAR (Allowed)</button>
         <button class="btn secondary" id="presetBlockBtn">Preset: 25 HBAR (Blocked)</button>
       </div>
+      <div id="verdictBanner" class="verdict-banner"></div>
       <div id="simResult" class="log-box">Click "Evaluate Proposal" to run the live multi-agent guardrail check...</div>
     </div>
 
@@ -202,6 +219,28 @@
     let liveMarket = { hbarUsd: 0.05044, hbar24hChangePct: 0.43, ethUsd: 1601.13, btcUsd: 52856, absVolatilityPct: 0.43 };
     let activePolicy = { maxAutonomousHbar: 10, maxVolatilityPct: 15, timelockSec: 86400 };
 
+    function highlightJson(obj) {
+      const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const raw = esc(JSON.stringify(obj, null, 2));
+      return raw.replace(
+        /("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g,
+        (match) => {
+          if (/^"/.test(match)) {
+            if (/:$/.test(match)) return `<span class="jk">${match}</span>`;
+            if (match.includes("APPROVED_AUTONOMOUS") || match.includes("DEFI_ACTION_EXECUTED")) {
+              return `<span class="jok">${match}</span>`;
+            }
+            if (match.includes("BLOCKED_REQUIRES_HUMAN_APPROVAL") || match.includes("DEFI_ACTION_BLOCKED_BY_GUARDRAIL")) {
+              return `<span class="jerr">${match}</span>`;
+            }
+            return `<span class="js">${match}</span>`;
+          }
+          if (/true|false|null/.test(match)) return `<span class="jb">${match}</span>`;
+          return `<span class="jn">${match}</span>`;
+        }
+      );
+    }
+
     function evaluateProposal(amount) {
       const reasons = [];
       if (liveMarket.absVolatilityPct >= activePolicy.maxVolatilityPct) {
@@ -225,7 +264,12 @@
           : "Blocked on-chain (Bloxchain RestrictedOwner / Timelock Hold) + logged to HCS 0.0.11716884",
         reasons: approved ? ["Within volatility and ENSv2 spending guardrails"] : reasons,
       };
-      document.getElementById("simResult").textContent = JSON.stringify(out, null, 2);
+      const banner = document.getElementById("verdictBanner");
+      banner.className = "verdict-banner " + (approved ? "ok" : "blocked");
+      banner.textContent = approved
+        ? `✅ APPROVED_AUTONOMOUS (${amount} HBAR <= ${activePolicy.maxAutonomousHbar} HBAR cap) — Ready for Hedera Testnet Execution & HCS Audit Log`
+        : `🛑 BLOCKED_REQUIRES_HUMAN_APPROVAL (${amount} HBAR > ${activePolicy.maxAutonomousHbar} HBAR cap) — Escalated to Bloxchain Governed Account`;
+      document.getElementById("simResult").innerHTML = highlightJson(out);
     }
 
     async function refreshAll() {
@@ -284,7 +328,7 @@
             return { sequence: m.sequence_number, consensusTimestamp: m.consensus_timestamp, payload: decoded };
           });
           document.getElementById("hcsMsgCount").textContent = `${msgs.length} verified on-chain`;
-          document.getElementById("hcsLog").textContent = JSON.stringify(msgs, null, 2);
+          document.getElementById("hcsLog").innerHTML = highlightJson(msgs);
         }
       } catch (e) {
         document.getElementById("hcsLog").textContent = "Mirror node fetch error: " + e.message;
@@ -300,7 +344,7 @@
             const parsed = JSON.parse(ctxStr);
             if (parsed.policy) activePolicy = parsed.policy;
           }
-          document.getElementById("ensJsonBox").textContent = JSON.stringify({
+          document.getElementById("ensJsonBox").innerHTML = highlightJson({
             ensVersion: ens.ensVersion,
             parentName: ens.parentName,
             subnames: ens.subnames,
@@ -309,7 +353,7 @@
             resolvedExecutorAddress: ens.liveResolution?.executorAddress?.address,
             ensip26AgentContext: ctxStr ? JSON.parse(ctxStr) : null,
             ensip31PaymentPreferences: ens.liveResolution?.parentPaymentPrefs?.value,
-          }, null, 2);
+          });
         }
       } catch {}
 
