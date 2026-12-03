@@ -322,9 +322,10 @@
         }
         if (topicRes.ok) {
           const topic = await topicRes.json();
+          const decodeB64Utf8 = (b64) => new TextDecoder("utf-8").decode(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)));
           const msgs = (topic.messages || []).map((m) => {
             let decoded = "";
-            try { decoded = JSON.parse(atob(m.message)); } catch { decoded = atob(m.message); }
+            try { decoded = JSON.parse(decodeB64Utf8(m.message)); } catch { decoded = decodeB64Utf8(m.message); }
             return { sequence: m.sequence_number, consensusTimestamp: m.consensus_timestamp, payload: decoded };
           });
           document.getElementById("hcsMsgCount").textContent = `${msgs.length} verified on-chain`;
