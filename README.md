@@ -26,6 +26,8 @@ flowchart LR
 
 ## ✅ Verified On-Chain Proofs (Zero Mocks)
 
+> **Oracle Fallback Transparency:** `src/hedera-agent.mjs` fetches live prices from CoinGecko (`source: "coingecko-live-api"`). If CoinGecko is temporarily unreachable, it falls back to a clearly labeled snapshot (`source: "coingecko-fallback-snapshot"`) and writes the exact `source` field into the immutable Hedera HCS audit log.
+
 ### 1. Hedera Testnet — Smartest DeFi Agent (`src/hedera-agent.mjs`)
 - **HCS Immutable Decision Audit Topic:** [`0.0.11716884`](https://hashscan.io/testnet/topic/0.0.11716884)
   - Sequence `#1`: `DEFI_ACTION_EXECUTED` (`APPROVED_AUTONOMOUS`, 5 HBAR Smart DCA)
