@@ -1,14 +1,17 @@
 {
   "name": "auraguard-ethglobal",
   "version": "1.0.0",
-  "description": "",
+  "description": "AuraGuard — Governed Multi-Agent DeFi Treasury (Hedera HCS/HTS + ENSv2 + Bloxchain Protocol)",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "hedera": "node src/hedera-agent.mjs",
+    "blox": "node src/bloxchain-guard.mjs",
+    "ens": "node src/ens-v2-agents.mjs",
+    "test": "node --check src/hedera-agent.mjs && node --check src/bloxchain-guard.mjs && node --check src/ens-v2-agents.mjs"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": ["ethglobal", "hedera", "ens", "bloxchain", "defi", "agents"],
+  "author": "Rahman Huseynov (@TestedByAura)",
+  "license": "MIT",
   "type": "module",
   "dependencies": {
     "@bloxchain/contracts": "^2.0.0",
